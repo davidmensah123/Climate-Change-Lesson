@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Change - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f9ff;
+            color: #0c4a6e;
+            /* Base font size 14pt */
+            font-size: 14pt;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-action {
+            background-color: #0284c7;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            font-size: 11pt;
+        }
+
+        .btn-action:hover {
+            background-color: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        .marker {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        .tick { color: #10b981; }
+        .cross { color: #ef4444; }
+
+        .input-text {
+            border-bottom: 2px solid #7dd3fc;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-weight: 600;
+            color: #0369a1;
+            padding: 4px 5px;
+            font-size: 12pt;
+        }
+
+        .feedback-note {
+            display: none;
+            font-size: 11pt;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #e0f2fe;
+            border-left: 4px solid #0284c7;
+        }
+
+        h1 { font-size: 3rem !important; }
+        h2 { font-size: 1.8rem !important; color: #075985; }
+        h4 { font-size: 1.2rem !important; font-weight: 700; }
+
+        @keyframes radiate {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -20; }
+        }
+        .animate-ray { stroke-dasharray: 5, 5; animation: radiate 1s linear infinite; }
+        
+        .sun-glow { filter: drop-shadow(0 0 10px #fbbf24); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="font-extrabold text-sky-900 mb-2 tracking-tighter uppercase">Climate Change</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-sky-600">
+                <span>Greenhouse Effect</span> • <span>Global Warming</span> • <span>Sustainability</span> • <span>Renewables</span>
+            </div>
+        </header>
+
+        <!-- Learning Objectives -->
+        <div class="card border-l-8 border-sky-500 bg-sky-50">
+            <h2 class="font-bold mb-3 flex items-center gap-3 text-sky-900">🎯 Learning Objectives</h2>
+            <ul class="list-disc list-inside space-y-1 text-sky-950 font-medium">
+                <li>Describe the greenhouse effect and how it leads to global warming.</li>
+                <li>Explain the effects of global warming and ways of reducing them.</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Greenhouse Gases & Causes -->
+        <section class="card border-t-8 border-sky-400">
+            <h2 class="font-bold mb-4 underline decoration-sky-200 underline-offset-8">1. Greenhouse Gases & Causes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-4">
+                    <p>The average temperature of the Earth is increasing at an alarming rate. This is known as <b>Global Warming</b>. It is caused by both human activities and natural factors.</p>
+                    
+                    <div class="bg-sky-50 p-6 rounded-2xl border border-sky-100">
+                        <p class="font-bold text-sm mb-3">Identify the 3 Greenhouse Gases:</p>
+                        <div class="space-y-3">
+                            <input type="text" id="g-gas1" class="input-text" placeholder="Gas 1...">
+                            <input type="text" id="g-gas2" class="input-text" placeholder="Gas 2...">
+                            <input type="text" id="g-gas3" class="input-text" placeholder="Gas 3...">
+                        </div>
+                        <button onclick="checkGases()" class="btn-action mt-4 py-1 px-6">Check Gases</button>
+                        <span id="mark-gases" class="marker"></span>
+                        <div id="fb-gases" class="feedback-note"><b>Gases:</b> Carbon dioxide (CO<sub>2</sub>), Methane (CH<sub>4</sub>), and Water Vapour.</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="p-4 bg-white border rounded-xl shadow-sm">
+                        <h4 class="text-xs uppercase text-slate-500 mb-2">Human Activities:</h4>
+                        <ul class="text-xs space-y-1 font-semibold">
+                            <li>• Burning fossil fuels (electricity & transport)</li>
+                            <li>• Deforestation (settlement & wood)</li>
+                            <li>• Extensive agriculture (rice paddies & livestock)</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-orange-50 border border-orange-100 rounded-xl shadow-sm">
+                        <h4 class="text-xs uppercase text-orange-600 mb-2">Natural Factors:</h4>
+                        <ul class="text-xs space-y-1 font-semibold">
+                            <li>• Volcanic Eruptions</li>
+                            <li>• Bush Fires</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Historical CO2 Analysis -->
+        <section class="card border-t-8 border-amber-500">
+            <h2 class="font-bold mb-4 underline decoration-amber-200 underline-offset-8">2. Concentration Trends & Evidence</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                    <h4 class="text-amber-800 text-center mb-4 uppercase">Data: 1750 to 2010</h4>
+                    <svg viewBox="0 0 200 120" class="w-full h-48">
+                        <line x1="20" y1="100" x2="190" y2="100" stroke="#475569" stroke-width="2" />
+                        <line x1="20" y1="100" x2="20" y2="10" stroke="#475569" stroke-width="2" />
+                        <path d="M20 90 L80 85 L140 75 Q160 70 185 20" fill="none" stroke="#ef4444" stroke-width="3" />
+                        <text x="20" y="110" font-size="6" font-weight="bold">1750</text>
+                        <text x="140" y="110" font-size="6" font-weight="bold">1958</text>
+                        <text x="175" y="110" font-size="6" font-weight="bold">2010</text>
+                        <text x="5" y="60" font-size="6" font-weight="bold" transform="rotate(-90 5 60)">PPM CO₂</text>
+                    </svg>
+                    <p class="text-[10px] text-center italic mt-2">Trend: Steady increase (1750-1958) followed by a sharp increase (1958-2010).</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
+                        <p class="font-bold text-sm mb-2">Scientific Evidence: Where is historical CO<sub>2</sub> data found?</p>
+                        <input type="text" id="q-tracking" class="input-text" placeholder="Type your answer...">
+                        <button onclick="checkAnswer('q-tracking', ['ice', 'bog', 'trapped'])" class="btn-action mt-3 py-1 px-6">Check Answer</button>
+                        <span id="mark-q-tracking" class="marker"></span>
+                        <div id="fb-q-tracking" class="feedback-note"><b>Answer:</b> Scientists analyzed CO<sub>2</sub> trapped in <b>ice caps</b> and <b>peat bogs</b> to estimate levels before tracking began in 1958.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Greenhouse Effect Mechanism -->
+        <section class="card border-t-8 border-orange-500">
+            <h2 class="font-bold mb-4 underline decoration-orange-200 underline-offset-8">3. The Greenhouse Effect</h2>
+            <p class="text-sm mb-6">Sunlight passes through the greenhouse gas "blanket", but the heat radiated back is trapped.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="bg-slate-900 p-8 rounded-3xl flex flex-col items-center relative overflow-hidden">
+                    <h4 class="text-orange-400 text-xs mb-6 uppercase tracking-widest">Radiation Dynamics</h4>
+                    <svg viewBox="0 0 240 180" class="w-full h-auto">
+                        <circle cx="30" cy="30" r="15" fill="#fbbf24" class="sun-glow" />
+                        <circle cx="120" cy="180" r="60" fill="#0ea5e9" />
+                        <path d="M80 140 Q120 130 160 140" fill="none" stroke="#15803d" stroke-width="5" />
+                        <path d="M30 110 Q120 70 210 110" stroke="#38bdf8" fill="none" stroke-width="4" stroke-dasharray="8 4" opacity="0.6"/>
+                        
+                        <line x1="45" y1="45" x2="100" y2="130" stroke="#fbbf24" stroke-width="2" class="animate-ray" />
+                        <text x="35" y="85" fill="#fbbf24" font-size="6" font-weight="bold">SHORT-WAVE RADIATION</text>
+                        
+                        <path d="M120 135 Q140 100 130 85 T110 70" stroke="#ef4444" fill="none" stroke-width="2" class="animate-ray" />
+                        <text x="135" y="100" fill="#ef4444" font-size="6" font-weight="bold">LONG-WAVE INFRARED</text>
+                    </svg>
+                    <div class="mt-4 text-[10px] text-white/70 text-center">
+                        Transmission of short-wave energy & Trapping of long-wave heat.
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-orange-900 uppercase text-xs">Sequence Task</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center gap-3 bg-white p-2 rounded-xl border border-orange-100">
+                            <select id="seq-1" class="border rounded px-1"><option value="">?</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+                            <span>Sun emits radiation that hits the Earth.</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-2 rounded-xl border border-orange-100">
+                            <select id="seq-2" class="border rounded px-1"><option value="">?</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+                            <span>Earth absorbs radiation and reflects some as infrared.</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-2 rounded-xl border border-orange-100">
+                            <select id="seq-3" class="border rounded px-1"><option value="">?</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+                            <span>Greenhouse gases form a blanket in the atmosphere.</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-2 rounded-xl border border-orange-100">
+                            <select id="seq-4" class="border rounded px-1"><option value="">?</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+                            <span>Infrared radiation is trapped, warming the Earth.</span>
+                        </div>
+                    </div>
+                    <button onclick="checkSequence()" class="btn-action w-full mt-2 !bg-orange-600 uppercase">Validate Flow</button>
+                    <div id="seq-fb" class="text-center font-bold text-xs h-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Effects & Control -->
+        <section class="card border-t-8 border-red-500">
+            <h2 class="font-bold mb-4 underline decoration-red-100 underline-offset-8">4. Effects & Control Methods</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-red-50/50 p-6 rounded-2xl border border-red-100">
+                    <h4 class="text-red-800 uppercase text-xs mb-4">Consequences of Warming</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>• <b>Melting Ice Caps:</b> Leading to sea-level rise.</li>
+                        <li>• <b>Flooding:</b> Destruction of low-lying settlements.</li>
+                        <li>• <b>Extreme Weather:</b> Storms, droughts, and heatwaves.</li>
+                        <li>• <b>Loss of Biodiversity:</b> Habitats are destroyed.</li>
+                    </ul>
+                </div>
+                <div class="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100">
+                    <h4 class="text-emerald-800 uppercase text-xs mb-4">Ways of Reducing Warming</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>• <b>Alternative Energy:</b> Switching to renewables.</li>
+                        <li>• <b>Reforestation:</b> Planting more trees to absorb CO<sub>2</sub>.</li>
+                        <li>• <b>Carbon Capture:</b> Technology to capture gas from air.</li>
+                        <li>• <b>Agreements:</b> International treaties (e.g. Kyoto Protocol).</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-white p-6 rounded-2xl border border-red-100">
+                <p class="font-bold text-sm mb-3">Critical Question: Why does global warming lead to flooding?</p>
+                <textarea id="q-flood" class="input-text w-full h-24 border p-2 text-sm" placeholder="Explain the link between temperature and sea levels..."></textarea>
+                <button onclick="checkAnswer('q-flood', ['ice', 'melt', 'sea', 'rise', 'level'])" class="btn-action mt-3 py-1 px-6">Submit Response</button>
+                <span id="mark-q-flood" class="marker"></span>
+                <div id="fb-q-flood" class="feedback-note"><b>Suggested Answer:</b> Rising temperatures cause <b>ice caps and glaciers to melt</b>, which increases the <b>sea level</b>, leading to the flooding of coastal areas.</div>
+            </div>
+        </section>
+
+        <!-- Section 5: Sustainability & Renewables -->
+        <section class="card border-t-8 border-emerald-500">
+            <h2 class="font-bold mb-4 underline decoration-emerald-200 underline-offset-8">5. Sustainability & Energy</h2>
+            <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-100 mb-8">
+                <h4 class="text-emerald-800 mb-2">Sustainable Development</h4>
+                <p class="text-sm">Meeting the needs of today <b>without depleting</b> resources for future generations. This requires switching to alternative energy sources.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="bg-emerald-900 p-8 rounded-3xl text-white">
+                    <h4 class="text-emerald-400 text-center mb-6 uppercase tracking-widest">Energy Technology Task</h4>
+                    <div class="space-y-4 text-xs">
+                        <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                            <span>Hydrogen + Oxygen → Water + Electricity:</span>
+                            <select id="e-1" class="bg-emerald-800 rounded p-1 text-[10px]"><option value="">?</option><option value="cell">Fuel Cells</option><option value="wind">Wind</option></select>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                            <span>Using thermal energy from the Earth's crust:</span>
+                            <select id="e-2" class="bg-emerald-800 rounded p-1 text-[10px]"><option value="">?</option><option value="geo">Geothermal</option><option value="solar">Solar</option></select>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                            <span>Burning plant matter (carbon neutral theory):</span>
+                            <select id="e-3" class="bg-emerald-800 rounded p-1 text-[10px]"><option value="">?</option><option value="bio">Biofuels</option><option value="hydro">Hydro</option></select>
+                        </div>
+                        <button onclick="checkEnergy()" class="btn-action w-full mt-4 !bg-white !text-emerald-900">Check Energy Task</button>
+                        <div id="energy-fb" class="text-center font-bold text-[10px] h-4 mt-2"></div>
+                    </div>
+                </div>
+                <div class="space-y-4 text-sm">
+                    <p class="italic">"Alternative sources such as solar, hydroelectric, wave, and wind do not release CO<sub>2</sub>."</p>
+                    <p><b>The Biofuel Debate:</b> Biofuels are termed <b>carbon neutral</b> because the CO<sub>2</sub> released during burning equals what the plant absorbed. However, critics argue this is more <b>theoretical</b> than practical due to the energy required for processing and transport.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Plenary -->
+        <section class="card bg-slate-900 text-white text-center">
+            <h2 class="text-sky-300 font-extrabold mb-10 text-center uppercase tracking-tighter">Final Plenary</h2>
+            <div class="max-w-4xl mx-auto space-y-2 text-left text-xs">
+                <!-- Question 1 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>1. Water vapour is a greenhouse gas.</span>
+                    <select id="p1" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 2 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>2. When the Sun’s radiation gets to the Earth all of it is reflected.</span>
+                    <select id="p2" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 3 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>3. Greenhouse effect is created when Sun radiation is transmitted through the blanket.</span>
+                    <select id="p3" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 4 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>4. Greenhouse effect leads to an increase in Earth's average temperature.</span>
+                    <select id="p4" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 5 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>5. Burning of fossil fuels release carbon dioxide into the atmosphere.</span>
+                    <select id="p5" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 6 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>6. Estimates of early CO2 levels were made using ice caps and peat bogs.</span>
+                    <select id="p6" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 7 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>7. Wind energy is very reliable.</span>
+                    <select id="p7" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 8 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>8. A natural cause of global warming are volcanic eruptions.</span>
+                    <select id="p8" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 9 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>9. Global warming leads to loss of biodiversity.</span>
+                    <select id="p9" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <!-- Question 10 -->
+                <div class="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                    <span>10. Deforestation is a way of controlling the effects of global warming.</span>
+                    <select id="p10" class="bg-slate-800 text-white rounded px-2 py-1 border-slate-700"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+            </div>
+            <button onclick="checkPlenary()" class="btn-action bg-white !text-slate-900 mt-8 px-12 py-4 text-xl font-extrabold uppercase tracking-widest">Submit Plenary</button>
+            <div id="plenary-result" class="mt-6 text-2xl font-bold text-sky-400 h-10"></div>
+        </section>
+
+    </div>
+
+    <footer class="py-12 text-center text-sky-800 text-xs uppercase tracking-widest border-t border-sky-100 mt-10">
+        <p>© 2026 Science Mastery Series • Climate Module</p>
+    </footer>
+
+    <script>
+        function checkAnswer(id, keywords) {
+            const val = document.getElementById(id).value.toLowerCase();
+            const markId = "mark-" + id;
+            const fbId = "fb-" + id;
+            const isCorrect = keywords.some(kw => val.includes(kw));
+            document.getElementById(markId).innerHTML = isCorrect ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+            document.getElementById(fbId).style.display = 'block';
+        }
+
+        function checkGases() {
+            const g1 = document.getElementById('g-gas1').value.toLowerCase();
+            const g2 = document.getElementById('g-gas2').value.toLowerCase();
+            const g3 = document.getElementById('g-gas3').value.toLowerCase();
+            const pool = [g1, g2, g3];
+            
+            const hasCO2 = pool.some(g => g.includes('carbon') || g.includes('co2'));
+            const hasMeth = pool.some(g => g.includes('methane') || g.includes('ch4'));
+            const hasWater = pool.some(g => g.includes('water') || g.includes('vapour'));
+
+            const mark = document.getElementById('mark-gases');
+            if (hasCO2 && hasMeth && hasWater) {
+                mark.innerHTML = '<span class="tick">✓</span>';
+            } else {
+                mark.innerHTML = '<span class="cross">✗</span>';
+            }
+            document.getElementById('fb-gases').style.display = 'block';
+        }
+
+        function checkSequence() {
+            const s1 = document.getElementById('seq-1').value === '1';
+            const s2 = document.getElementById('seq-2').value === '2';
+            const s3 = document.getElementById('seq-3').value === '3';
+            const s4 = document.getElementById('seq-4').value === '4';
+            const fb = document.getElementById('seq-fb');
+            if (s1 && s2 && s3 && s4) {
+                fb.innerText = "✓ Sequence Correct!";
+                fb.style.color = "#059669";
+            } else {
+                fb.innerText = "✗ Not quite. Check the radiation flow.";
+                fb.style.color = "#dc2626";
+            }
+        }
+
+        function checkEnergy() {
+            const e1 = document.getElementById('e-1').value === 'cell';
+            const e2 = document.getElementById('e-2').value === 'geo';
+            const e3 = document.getElementById('e-3').value === 'bio';
+            const fb = document.getElementById('energy-fb');
+            if (e1 && e2 && e3) {
+                fb.innerText = "✓ Perfect Match!";
+                fb.style.color = "#34d399";
+            } else {
+                fb.innerText = "✗ Check your energy source definitions.";
+                fb.style.color = "#f87171";
+            }
+        }
+
+        function checkPlenary() {
+            const ans = { 
+                p1: 't', p2: 'f', p3: 't', p4: 't', p5: 't',
+                p6: 't', p7: 'f', p8: 't', p9: 't', p10: 'f'
+            };
+            let score = 0;
+            for(let i=1; i<=10; i++) {
+                if(document.getElementById('p'+i).value === ans['p'+i]) score++;
+            }
+            document.getElementById('plenary-result').innerText = `Your Score: ${score}/10`;
+        }
+    </script>
+</body>
+</html>
